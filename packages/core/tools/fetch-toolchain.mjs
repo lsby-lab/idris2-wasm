@@ -7,7 +7,7 @@ import { pipeline } from 'node:stream/promises'
 import { fileURLToPath } from 'node:url'
 
 const DEFAULT_BASE_URL =
-  'https://github.com/lsby/idris2-wasm/releases/download/toolchain-backup-2026-12-03'
+  'https://github.com/lsby-lab/idris2-wasm/releases/download/toolchain-backup-2026-12-03'
 const MAX_RETRIES = 3
 
 const toolsDir = path.dirname(fileURLToPath(import.meta.url))

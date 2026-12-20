@@ -34,7 +34,7 @@ try {
   writeFileSync(
     path.join(包目录, 'README.md'),
     `# @lsby/idris2-wasm-native-${信息.平台}\n\n` +
-      `Native Chez Scheme build of the Idris 2 checker used by [@lsby/idris2-wasm](https://github.com/lsby/idris2-wasm) ${核心包.version} on ${信息.平台}${信息.os === 'linux' ? ' (glibc 2.28 or newer)' : ''}.\n\n` +
+      `Native Chez Scheme build of the Idris 2 checker used by [@lsby/idris2-wasm](https://github.com/lsby-lab/idris2-wasm) ${核心包.version} on ${信息.平台}${信息.os === 'linux' ? ' (glibc 2.28 or newer)' : ''}.\n\n` +
       'It has no code of its own. Resolve this package\'s `package.json` and pass the `runtime` directory next to it to ' +
       '`createNativeSession({ runtimeDirectory })` from `@lsby/idris2-wasm/node/native-session`. The session verifies every file ' +
       'and that the Idris and Chez revisions match the Wasm runtime of the same version.\n',

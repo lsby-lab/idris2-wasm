@@ -2,7 +2,7 @@
 
 将 Idris 2 官方类型检查与代码生成流程编译到 WebAssembly，通过线程化 Chez Scheme 的便携字节码（`tpb32l`）在 Node.js 与浏览器中直接运行。运行时与标准库（Prelude / Base）随包提供，不需要本机安装 Idris 或 Chez。
 
-在线试用：[lsby.github.io/idris2-wasm](https://lsby.github.io/idris2-wasm/) —— 一个完全在浏览器中运行的 Idris 编辑器（检查、悬停、跳转、代码操作、补全、求值与运行）。
+在线试用：[lsby-lab.github.io/idris2-wasm](https://lsby-lab.github.io/idris2-wasm/) —— 一个完全在浏览器中运行的 Idris 编辑器（检查、悬停、跳转、代码操作、补全、求值与运行）。
 
 当前上游版本：Idris 2 **0.8.0**、Chez Scheme **10.4.1**、Emscripten **4.0.22**（精确提交与产物摘要见发行包的 `dist/build-info.json`）。
 
@@ -14,7 +14,7 @@
 
 ## 快速开始
 
-从 [Releases](https://github.com/lsby/idris2-wasm/releases) 下载 `.tgz`（需要 Node.js 22+）：
+从 [Releases](https://github.com/lsby-lab/idris2-wasm/releases) 下载 `.tgz`（需要 Node.js 22+）：
 
 ```sh
 npm install ./lsby-idris2-wasm-0.2.1.tgz

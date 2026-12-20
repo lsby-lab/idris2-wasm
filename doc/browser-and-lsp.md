@@ -2,7 +2,7 @@
 
 ## 浏览器运行条件与底层集成
 
-发行包保留 `dist/chez.cjs`、`dist/chez.wasm`、`dist/chez.data`、`dist/lib/` 及 `dist/support/js/`（代码生成用），可部署为静态资源。底层浏览器调用方式见 [packages/core/tests/browser.ts](https://github.com/lsby/idris2-wasm/blob/main/packages/core/tests/browser.ts)：加载工厂 `createChezChecker`，把标准库和源码写入其文件系统，再调用检查器入口。公开的 `check` 函数使用 Node Worker，浏览器集成使用底层工厂。
+发行包保留 `dist/chez.cjs`、`dist/chez.wasm`、`dist/chez.data`、`dist/lib/` 及 `dist/support/js/`（代码生成用），可部署为静态资源。底层浏览器调用方式见 [packages/core/tests/browser.ts](https://github.com/lsby-lab/idris2-wasm/blob/main/packages/core/tests/browser.ts)：加载工厂 `createChezChecker`，把标准库和源码写入其文件系统，再调用检查器入口。公开的 `check` 函数使用 Node Worker，浏览器集成使用底层工厂。
 
 Chez 运行时使用线程和 `SharedArrayBuffer`，页面需要安全上下文以及以下响应头：
 
@@ -69,12 +69,12 @@ startBrowserLanguageServer(channel.port1, { rootUri: 'file:///project/', files: 
 
 ## 游乐场（Monaco）
 
-[packages/playground](https://github.com/lsby/idris2-wasm/tree/main/packages/playground) 是一个完整的浏览器编辑器：Monaco 内置的 LSP 客户端直接连接上面的浏览器服务器。
+[packages/playground](https://github.com/lsby-lab/idris2-wasm/tree/main/packages/playground) 是一个完整的浏览器编辑器：Monaco 内置的 LSP 客户端直接连接上面的浏览器服务器。
 
 在线地址分两个版本：
 
-- [`/main/`](https://lsby.github.io/idris2-wasm/main/)：最新发布的版本（根地址 [lsby.github.io/idris2-wasm](https://lsby.github.io/idris2-wasm/) 跳转到这里）。
-- [`/dev/`](https://lsby.github.io/idris2-wasm/dev/)：`dev` 分支最近一次通过 CI 的构建，用于在合并和发布前试用。
+- [`/main/`](https://lsby-lab.github.io/idris2-wasm/main/)：最新发布的版本（根地址 [lsby-lab.github.io/idris2-wasm](https://lsby-lab.github.io/idris2-wasm/) 跳转到这里）。
+- [`/dev/`](https://lsby-lab.github.io/idris2-wasm/dev/)：`dev` 分支最近一次通过 CI 的构建，用于在合并和发布前试用。
 
 状态栏显示当前版本（`main · <版本>` 或 `dev · <提交>`）并可以切换到另一个；两个版本保存的文件互相独立。每个 Release 也附带 `/main/` 同样的站点（`idris2-wasm-playground-<version>.zip`），解压后用任意静态服务器在 `localhost` 打开即可离线使用。GitHub Pages 不能设置响应头，页面首次打开时注册一个 service worker 补上跨源隔离所需的 COOP/COEP 头，然后刷新一次。
 

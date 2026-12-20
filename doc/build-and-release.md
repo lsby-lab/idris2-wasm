@@ -20,11 +20,11 @@ pnpm run test:playground
 
 构建脚本按 `uname -m` 选择原生 Chez 宿主：x86-64 用 `ta6le`，arm64 用 `tarm64le`。宿主只用于自举 Idris 和交叉编译，生成的 Wasm 产物与宿主架构无关。构建脚本从固定提交获取源码，编译带线程的原生 Chez，再 bootstrap Idris 并生成检查器 Scheme 源码，随后交叉编译为 `tpb32l` 启动文件，最终链接到 Wasm。构建目录放在 Linux 文件系统中。Windows 用户可在 PowerShell 中运行 Node 接口，源码构建则通过 WSL 执行。首次源码构建需要较长时间；运行已有发行包无需执行这些构建步骤。
 
-详细命令与环境变量见 [packages/core/scripts/README.md](https://github.com/lsby/idris2-wasm/blob/main/packages/core/scripts/README.md)。构建产物在 `packages/core/dist/`，包含运行资源、Prelude/Base TTC、许可证和来源清单；`dist/native/`、`dist/buffer/` 供测试使用，不装入发行包。
+详细命令与环境变量见 [packages/core/scripts/README.md](https://github.com/lsby-lab/idris2-wasm/blob/main/packages/core/scripts/README.md)。构建产物在 `packages/core/dist/`，包含运行资源、Prelude/Base TTC、许可证和来源清单；`dist/native/`、`dist/buffer/` 供测试使用，不装入发行包。
 
 ## 检查器入口与实现说明
 
-检查器入口位于 [packages/core/checker/Checker.idr](https://github.com/lsby/idris2-wasm/blob/main/packages/core/checker/Checker.idr)。一次性检查调用官方 `Idris.ModTree.buildDeps`；常驻模式用同一模块的公开函数（`getBuildMods`、`buildMods`、`ProcessIdr.process`）组合加载流程，省去 `buildDeps` 成功后把入口 TTC 连同全部导入重新读回的步骤，检查结果相同。Idris 本身的源码未作任何修改。构建细节和 Chez 的 FFI 修补代码见 [packages/core/scripts/README.md](https://github.com/lsby/idris2-wasm/blob/main/packages/core/scripts/README.md)。
+检查器入口位于 [packages/core/checker/Checker.idr](https://github.com/lsby-lab/idris2-wasm/blob/main/packages/core/checker/Checker.idr)。一次性检查调用官方 `Idris.ModTree.buildDeps`；常驻模式用同一模块的公开函数（`getBuildMods`、`buildMods`、`ProcessIdr.process`）组合加载流程，省去 `buildDeps` 成功后把入口 TTC 连同全部导入重新读回的步骤，检查结果相同。Idris 本身的源码未作任何修改。构建细节和 Chez 的 FFI 修补代码见 [packages/core/scripts/README.md](https://github.com/lsby-lab/idris2-wasm/blob/main/packages/core/scripts/README.md)。
 
 ## 原生检查器
 
@@ -60,7 +60,7 @@ node packages/core/tools/pack-native.mjs release   # 打成平台包 @lsby/idris
 
 Release 创建之后，`publish-npm` 任务通过 npm 的 OIDC Trusted Publishing 发布已校验的包：先发布三个原生平台包，再发布 `@lsby/idris2-wasm`，npm 上已有的版本跳过。Trusted Publishing 按包在 npmjs.com 上配置，只能给已经存在的包配置，所以新增的包第一次要用 `npm publish` 手动发布，再在 npmjs.com 上把这个仓库的 `ci.yml` 与 `npm-release` 环境登记为它的受信任发布者。
 
-部署由单独的工作流 [.github/workflows/pages.yml](https://github.com/lsby/idris2-wasm/blob/main/.github/workflows/pages.yml) 完成：CI 在 `main` 或 `dev` 上通过后，它取最新正式 Release 的游乐场作为 `/main/`，拼成整个站点再部署，因为 Pages 每次部署都整体替换。`/dev/` 只在有更新的 `dev` 构建时替换，否则从线上站点的 `preview-builds/` 原样取回上次部署存下的 zip 并核对 sha256，所以 `dev` 构建 artifact 过期也不影响。任何下载或校验出错都让部署失败，线上站点保持原样。游乐场的运行时放在 `idris2-wasm/<version>/`（开发版是 `idris2-wasm/dev-<提交>/`）下，更新后浏览器不会把缓存里的旧运行时配给新页面。
+部署由单独的工作流 [.github/workflows/pages.yml](https://github.com/lsby-lab/idris2-wasm/blob/main/.github/workflows/pages.yml) 完成：CI 在 `main` 或 `dev` 上通过后，它取最新正式 Release 的游乐场作为 `/main/`，拼成整个站点再部署，因为 Pages 每次部署都整体替换。`/dev/` 只在有更新的 `dev` 构建时替换，否则从线上站点的 `preview-builds/` 原样取回上次部署存下的 zip 并核对 sha256，所以 `dev` 构建 artifact 过期也不影响。任何下载或校验出错都让部署失败，线上站点保持原样。游乐场的运行时放在 `idris2-wasm/<version>/`（开发版是 `idris2-wasm/dev-<提交>/`）下，更新后浏览器不会把缓存里的旧运行时配给新页面。
 
 例如更新补丁版本：
 
@@ -75,5 +75,5 @@ git push origin main
 
 ## 离线备份与许可证
 
-- **离线构建**：独立的冻结备份与断网恢复流程见 [packages/core/offline/README.md](https://github.com/lsby/idris2-wasm/blob/main/packages/core/offline/README.md)，该流程仅支持 x86-64；正常构建继续使用官方来源。
-- **许可证**：适配层和构建脚本使用 MIT 许可证；上游组件的许可证见 [THIRD_PARTY_NOTICES.md](https://github.com/lsby/idris2-wasm/blob/main/THIRD_PARTY_NOTICES.md) 及发行包的 `dist/licenses/`。
+- **离线构建**：独立的冻结备份与断网恢复流程见 [packages/core/offline/README.md](https://github.com/lsby-lab/idris2-wasm/blob/main/packages/core/offline/README.md)，该流程仅支持 x86-64；正常构建继续使用官方来源。
+- **许可证**：适配层和构建脚本使用 MIT 许可证；上游组件的许可证见 [THIRD_PARTY_NOTICES.md](https://github.com/lsby-lab/idris2-wasm/blob/main/THIRD_PARTY_NOTICES.md) 及发行包的 `dist/licenses/`。

@@ -1,6 +1,6 @@
 # idris2-wasm 游乐场 {{VERSION}}
 
-这是 https://lsby.github.io/idris2-wasm/ 上 {{VERSION}} 版本的游乐场，包括页面、Monaco 编辑器和 Idris 运行时（`idris2-wasm/{{VERSION}}/`），不需要联网。
+这是 https://lsby-lab.github.io/idris2-wasm/ 上 {{VERSION}} 版本的游乐场，包括页面、Monaco 编辑器和 Idris 运行时（`idris2-wasm/{{VERSION}}/`），不需要联网。
 
 ## 本地打开
 

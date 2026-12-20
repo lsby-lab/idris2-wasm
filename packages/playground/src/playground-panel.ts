@@ -286,8 +286,8 @@ export async function registerPlaygroundExtension(
   const build = __PLAYGROUND_BUILD__
   const releaseUrl =
     build.channel === 'dev' && build.commit
-      ? `https://github.com/lsby/idris2-wasm/commit/${build.commit}`
-      : `https://github.com/lsby/idris2-wasm/releases/tag/v${build.version}`
+      ? `https://github.com/lsby-lab/idris2-wasm/commit/${build.commit}`
+      : `https://github.com/lsby-lab/idris2-wasm/releases/tag/v${build.version}`
   api.commands.registerCommand('idris2.openReleaseUrl', () => {
     window.open(releaseUrl, '_blank', 'noopener')
   })
@@ -327,7 +327,7 @@ export async function registerPlaygroundExtension(
     switchItem.show()
   }
 
-  const repoUrl = 'https://github.com/lsby/idris2-wasm'
+  const repoUrl = 'https://github.com/lsby-lab/idris2-wasm'
   api.commands.registerCommand('idris2.openRepository', () => {
     window.open(repoUrl, '_blank', 'noopener')
   })

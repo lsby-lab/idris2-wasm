@@ -10,8 +10,7 @@ name: Build, test and release
 on:
   push:
     branches: [main, dev]
-  pull_request:
-    branches: [main]
+    paths: ['packages/core/package.json']
   workflow_dispatch:
 
 permissions:
@@ -26,7 +25,44 @@ defaults:
     shell: bash
 
 jobs:
+  version-gate:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 5
+    outputs:
+      should_run: ${{ steps.check.outputs.should_run }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '22'
+      - id: check
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          node --input-type=module <<'NODE'
+          import { appendFileSync, readFileSync } from 'node:fs'
+          import { execFileSync } from 'node:child_process'
+          const version = JSON.parse(readFileSync('packages/core/package.json', 'utf8')).version
+          let shouldRun = true
+          if (process.env.EVENT_NAME === 'push') {
+            try {
+              const prevPkg = execFileSync('git', ['show', 'HEAD~1:packages/core/package.json'], {
+                encoding: 'utf8',
+                stdio: ['ignore', 'pipe', 'ignore'],
+              })
+              if (JSON.parse(prevPkg).version === version) shouldRun = false
+            } catch {}
+          }
+          console.log(`version=${version}, should_run=${shouldRun}`)
+          appendFileSync(process.env.GITHUB_OUTPUT, `should_run=${shouldRun}\n`)
+          NODE
+
   build:
+    needs: version-gate
+    if: needs.version-gate.outputs.should_run == 'true'
     runs-on: ubuntu-22.04
     timeout-minutes: 60
     outputs:

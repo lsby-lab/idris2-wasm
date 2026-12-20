@@ -6,7 +6,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/lsby/idris2-wasm.git"
+    "url": "https://github.com/lsby-lab/idris2-wasm.git"
   },
   "engines": {
     "node": ">=22"
